@@ -29,5 +29,5 @@ flutter run -d chrome
 ```
 
 ## Live Demo & Downloads
-- **Live Web App (GitHub Pages):** `https://<yourusername>.github.io/my_flutter_app/`
-- **Android APK (GitHub Release v1.0.0):** `https://github.com/<yourusername>/my_flutter_app/releases/tag/v1.0.0`
+- **Live Web App (GitHub Pages):** https://umar2517.github.io/my_flutter_app/
+- **Android APK (GitHub Release v1.0.0):** https://github.com/umar2517/my_flutter_app/releases/tag/v1.0.0
