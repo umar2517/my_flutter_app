@@ -119,6 +119,8 @@ class _StudyHomePageState extends State<StudyHomePage> {
   @override
   Widget build(BuildContext context) {
     final pendingCount = _tasks.length - _completedCount;
+    final double progress =
+        _tasks.isEmpty ? 0.0 : _completedCount / _tasks.length;
 
     return Scaffold(
       appBar: AppBar(
@@ -135,12 +137,24 @@ class _StudyHomePageState extends State<StudyHomePage> {
                 child: Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    child: Column(
                       children: [
-                        _StatTile(label: 'Total', value: '${_tasks.length}'),
-                        _StatTile(label: 'Pending', value: '$pendingCount'),
-                        _StatTile(label: 'Done', value: '$_completedCount'),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            _StatTile(label: 'Total', value: '${_tasks.length}'),
+                            _StatTile(label: 'Pending', value: '$pendingCount'),
+                            _StatTile(label: 'Done', value: '$_completedCount'),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                            value: progress,
+                            minHeight: 8,
+                          ),
+                        ),
                       ],
                     ),
                   ),
