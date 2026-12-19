@@ -22,6 +22,15 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Use pre-installed Android NDK
+        run: |
+          if [ -d "/usr/local/lib/android/sdk/ndk" ]; then
+            NDK_VER=$(ls /usr/local/lib/android/sdk/ndk | sort -V | tail -n 1)
+            if [ -n "$NDK_VER" ]; then
+              echo "Using pre-installed NDK: $NDK_VER"
+              echo "ANDROID_NDK_VERSION=$NDK_VER" >> $GITHUB_ENV
+            fi
+          fi
       - run: flutter build apk --release
       - uses: softprops/action-gh-release@v2
         with:
